@@ -1,0 +1,48 @@
+{
+    "name": "studyflowai",
+    "version": "1.0.0",
+    "description": "StudyFlow AI - Your Personal Offline Academic Mentor",
+    "author": "DILEEP",
+    "main": "main.js",
+    "private": true,
+    "scripts": {
+        "build": "cd frontend && npm install && npm run build",
+        "dev-api": "cd api && python index.py",
+        "dev-web": "cd frontend && npm run dev",
+        "electron-dev": "concurrently \"npm run dev-web\" \"wait-on http://localhost:5173 && electron .\"",
+        "build-api": "cd api && venv\\Scripts\\python.exe -m pip install pyinstaller && venv\\Scripts\\python.exe -m PyInstaller --onefile --distpath . --name index index.py",
+        "desktop-build": "npm run build && npm run build-api && electron-builder",
+        "start": "electron ."
+    },
+    "devDependencies": {
+        "concurrently": "^9.2.1",
+        "electron": "^40.6.0",
+        "electron-builder": "^26.8.1",
+        "wait-on": "^9.0.4"
+    },
+    "build": {
+        "appId": "com.studyflow.ai",
+        "productName": "StudyFlowAI",
+        "directories": {
+            "output": "build"
+        },
+        "files": [
+            "main.js",
+            "frontend/dist/**/*",
+            "package.json"
+        ],
+        "extraResources": [
+            {
+                "from": "api/index.exe",
+                "to": "api/index.exe"
+            },
+            {
+                "from": "api/.env",
+                "to": "api/.env"
+            }
+        ],
+        "win": {
+            "target": "portable"
+        }
+    }
+}

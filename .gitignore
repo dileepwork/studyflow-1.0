@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.vercel
+__pycache__/
+*.pyc
+.DS_Store
+api/uploads/
+.env*.local
+api/venv/
+build/

@@ -7,7 +7,8 @@ Write-Host "`n🎓 StudyFlow AI - Vercel Deployment Helper`n" -ForegroundColor C
 # Check if .env exists
 if (Test-Path ".env") {
     Write-Host "✅ .env file found" -ForegroundColor Green
-} else {
+}
+else {
     Write-Host "⚠️  No .env file found. Creating one...`n" -ForegroundColor Yellow
     
     Write-Host "📋 To get your FREE Gemini API key:" -ForegroundColor Cyan
@@ -16,12 +17,13 @@ if (Test-Path ".env") {
     Write-Host "   3. Click 'Create API Key'"
     Write-Host "   4. Copy the key (starts with 'AIza...')`n"
     
-    $apiKey = Read-Host "Paste your Gemini API key here"
+    $apiKey = Read-Host "Paste your Groq API key here"
     
     if ($apiKey) {
-        "GEMINI_API_KEY=$apiKey" | Out-File -FilePath ".env" -Encoding UTF8
+        "GROQ_API_KEY=$apiKey" | Out-File -FilePath ".env" -Encoding UTF8
         Write-Host "`n✅ .env file created successfully!`n" -ForegroundColor Green
-    } else {
+    }
+    else {
         Write-Host "`n❌ No API key provided. Please create .env manually.`n" -ForegroundColor Red
         exit 1
     }
@@ -33,7 +35,8 @@ Write-Host "📦 Checking deployment readiness...`n" -ForegroundColor Cyan
 # Check if vercel.json exists
 if (Test-Path "vercel.json") {
     Write-Host "✅ vercel.json found" -ForegroundColor Green
-} else {
+}
+else {
     Write-Host "❌ vercel.json missing!" -ForegroundColor Red
 }
 
@@ -44,14 +47,16 @@ if (Test-Path "api/requirements.txt") {
     # Show size estimate
     $content = Get-Content "api/requirements.txt"
     Write-Host "📊 Dependencies: $($content.Count) packages" -ForegroundColor Cyan
-} else {
+}
+else {
     Write-Host "❌ api/requirements.txt missing!" -ForegroundColor Red
 }
 
 # Check if frontend builds
 if (Test-Path "frontend/package.json") {
     Write-Host "✅ frontend/package.json found`n" -ForegroundColor Green
-} else {
+}
+else {
     Write-Host "❌ frontend/package.json missing!`n" -ForegroundColor Red
 }
 
@@ -68,7 +73,7 @@ Write-Host "   vercel login" -ForegroundColor Gray
 Write-Host "   vercel`n" -ForegroundColor Gray
 
 Write-Host "3️⃣  Add API key to Vercel:" -ForegroundColor White
-Write-Host "   vercel env add GEMINI_API_KEY" -ForegroundColor Gray
+Write-Host "   vercel env add GROQ_API_KEY" -ForegroundColor Gray
 Write-Host "   (Then paste your key)`n" -ForegroundColor Gray
 
 Write-Host "4️⃣  Redeploy with env vars:" -ForegroundColor White
@@ -96,10 +101,11 @@ if ($deploy -eq "y" -or $deploy -eq "Y") {
     vercel
     
     Write-Host "`n✅ Deployment initiated!" -ForegroundColor Green
-    Write-Host "`n⚠️  IMPORTANT: Don't forget to add GEMINI_API_KEY to Vercel!" -ForegroundColor Yellow
-    Write-Host "   vercel env add GEMINI_API_KEY`n" -ForegroundColor Gray
+    Write-Host "`n⚠️  IMPORTANT: Don't forget to add GROQ_API_KEY to Vercel!" -ForegroundColor Yellow
+    Write-Host "   vercel env add GROQ_API_KEY`n" -ForegroundColor Gray
     
-} else {
+}
+else {
     Write-Host "`n📖 Run 'vercel' when you're ready to deploy!`n" -ForegroundColor Cyan
 }
 

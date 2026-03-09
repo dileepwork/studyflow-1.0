@@ -4,4 +4,4 @@ pypdf
 python-dotenv
 python-docx
 requests
-google-generativeai
+groq

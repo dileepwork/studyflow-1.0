@@ -30,7 +30,7 @@ def get_ai_status():
     """Checks connection to Cloud AI (Gemini)"""
     status = {
         "connected": False,
-        "model": "Gemini 1.5 Flash"
+        "model": "Llama 3 70B (via Groq)"
     }
     
     if get_gemini():
@@ -40,16 +40,32 @@ def get_ai_status():
 
 # chat_local_ai removed
 
+class GroqWrapper:
+    def __init__(self, client, model_name):
+        self.client = client
+        self.model_name = model_name
+
+    def generate_content(self, prompt):
+        class ResponseWrapper:
+            def __init__(self, text):
+                self.text = text
+        response = self.client.chat.completions.create(
+            messages=[{"role": "user", "content": prompt}],
+            model=self.model_name,
+        )
+        return ResponseWrapper(response.choices[0].message.content)
+
 def get_gemini():
     try:
-        import google.generativeai as genai
-        api_key = os.environ.get('GEMINI_API_KEY')
+        from groq import Groq
+        api_key = os.environ.get('GROQ_API_KEY')
         if not api_key:
             return None
-        genai.configure(api_key=api_key)
-        return genai.GenerativeModel('gemini-1.5-flash')
+        client = Groq(api_key=api_key)
+        # Using Llama 3 70B as a high performance drop in
+        return GroqWrapper(client, 'llama-3.3-70b-versatile')
     except Exception as e:
-        print(f"[Error] Gemini load failed: {str(e)}")
+        print(f"[Error] Groq load failed: {str(e)}")
         return None
 
 # ==========================================
@@ -316,6 +332,13 @@ def chat_with_mentor(topic, message):
 # 🌐 ROUTES
 # ==========================================
 
+@app.route('/', methods=['GET'])
+def root():
+    return jsonify({
+        "status": "online",
+        "message": "StudyFlow AI Backend is running! Please access the frontend web interface at http://localhost:5173"
+    })
+
 @app.route('/api/health', methods=['GET'])
 def health():
     return jsonify({"status": "healthy", "message": "API is running!", "timestamp": "2026-02-17"})
@@ -454,7 +477,7 @@ def analyze_syllabus():
         
         cleaned_text = clean_text(raw_text)
         
-        print("🤖 Topic identification started...")
+        print("[Info] Topic identification started...")
         topics = identify_topics(cleaned_text)
         if not topics:
             topics = ["Introduction", "Core Concepts", "Advanced Modules", "Conclusion"]

@@ -56,7 +56,7 @@ vercel
 ### 3️⃣ Add API Key to Vercel
 
 ```powershell
-vercel env add GEMINI_API_KEY
+vercel env add GROQ_API_KEY
 # Paste your API key
 # Select all environments
 
@@ -66,7 +66,7 @@ vercel --prod
 
 **Or via Dashboard:**
 1. Go to Vercel project → **Settings** → **Environment Variables**
-2. Add `GEMINI_API_KEY` = `your_api_key`
+2. Add `GROQ_API_KEY` = `your_api_key`
 3. Redeploy
 
 ### 4️⃣ Access Your App
@@ -83,7 +83,7 @@ git clone <your-repo-url>
 cd studyflowai
 
 # Create .env file
-echo "GEMINI_API_KEY=your_key_here" > .env
+echo "GROQ_API_KEY=your_key_here" > .env
 
 # Install Python dependencies
 cd api
@@ -247,10 +247,10 @@ Edit `frontend/src/index.css` - Change color variables
 
 ## 🐛 Troubleshooting
 
-### "GEMINI_API_KEY not set"
+### "GROQ_API_KEY not set"
 - Add environment variable to Vercel
 - Redeploy after adding
-- Check spelling: `GEMINI_API_KEY`
+- Check spelling: `GROQ_API_KEY`
 
 ### Topics Not Extracting
 - Check PDF text is readable (not scanned image)
